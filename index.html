@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Pilar Membangun Bisnis #4 - Ashabi Project Of Champions</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables & Theme */
+        :root {
+            --color-black: #0F0F0F;
+            --color-black-light: #1A1A1A;
+            --color-gold: #D4AF37;
+            --color-gold-light: #F3E5AB;
+            --color-gold-gradient: linear-gradient(135deg, #E6C27A 0%, #B8860B 100%);
+            --color-white: #FFFFFF;
+            --color-cream: #FDFBF7;
+            --color-gray: #666666;
+            --color-gray-light: #E5E5E5;
+            
+            --font-head: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.2);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background-color: #EFEFEF; /* Desktop background */
+            color: var(--color-black);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Mobile Container Simulation */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--color-white);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-family: var(--font-head); }
+        h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+        h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+        h3 { font-size: 1.2rem; font-weight: 600; }
+        p { font-size: 0.95rem; color: var(--color-gray); margin-bottom: 1rem; }
+        .text-gold { color: var(--color-gold); }
+        .text-white { color: var(--color-white); }
+        .text-center { text-align: center; }
+        
+        /* Utility */
+        .section-pad { padding: 4rem 1.5rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-gold {
+            background: var(--color-gold-gradient);
+            color: var(--color-black);
+            box-shadow: var(--shadow-gold);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3); }
+        .btn-outline {
+            border: 2px solid var(--color-gold);
+            color: var(--color-gold);
+            background: transparent;
+        }
+
+        /* Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- SECTIONS STYLING --- */
+
+        /* 1. Hero Section */
+        .hero {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            padding: 2rem 1.5rem 0 1.5rem;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top right, rgba(212,175,55,0.15) 0%, transparent 60%);
+            z-index: -1;
+        }
+        
+        .header-logo-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .header-logo-spotlight {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px; height: 140px;
+            background: radial-gradient(circle, #ffffff 10%, var(--color-gold) 50%, transparent 70%);
+            filter: blur(15px);
+            z-index: 1;
+            border-radius: 50%;
+        }
+        .header-logo {
+            width: 120px;
+            position: relative;
+            z-index: 2;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--color-gold);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+        .hero-title span { color: var(--color-gold); display: block; }
+        .hero-desc { color: #CCCCCC; font-size: 1rem; margin-bottom: 2rem; }
+        
+        .hero-image-wrapper {
+            position: relative;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, #ffffff 10%, var(--color-gold) 45%, transparent 75%);
+            filter: blur(30px);
+            border-radius: 50%;
+            bottom: 10%;
+            z-index: 1;
+        }
+        .hero-image {
+            width: 90%;
+            max-width: 350px;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .event-info-card {
+            background: var(--color-white);
+            color: var(--color-black);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            margin-left: 1.5rem; margin-right: 1.5rem;
+        }
+        .info-item { display: flex; align-items: flex-start; margin-bottom: 1rem; gap: 12px; }
+        .info-item:last-child { margin-bottom: 0; }
+        .info-icon {
+            width: 24px; height: 24px;
+            background: var(--color-gold-light);
+            color: var(--color-gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .info-icon svg { width: 14px; height: 14px; fill: currentColor; }
+        .info-text strong { display: block; font-size: 0.9rem; color: var(--color-black); margin-bottom: 2px; }
+        .info-text span { font-size: 0.85rem; color: var(--color-gray); }
+
+        /* 2. About Ashabi */
+        .about-section { background-color: var(--color-cream); }
+        .feature-card {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid var(--color-gold);
+        }
+        .feature-card h3 { margin-bottom: 0.5rem; color: var(--color-black); }
+        .feature-card p { margin-bottom: 0; font-size: 0.9rem; }
+
+        /* 3. Speaker Profile */
+        .speaker-section { background-color: var(--color-white); }
+        .speaker-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        
+        .speaker-img-wrapper {
+            position: relative;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--color-gold);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+            background-color: var(--color-black);
+            flex-shrink: 0;
+        }
+        .speaker-spotlight {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px; height: 100px;
+            background: radial-gradient(circle, #ffffff 10%, var(--color-gold) 50%, transparent 80%);
+            z-index: 1;
+        }
+        .speaker-img-small {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+
+        .achievement-list { list-style: none; margin-bottom: 2rem; }
+        .achievement-list li {
+            position: relative; padding-left: 30px; margin-bottom: 10px; font-size: 0.95rem; font-weight: 500; color: var(--color-black-light);
+        }
+        .achievement-list li::before {
+            content: '✓'; position: absolute; left: 0; top: 0;
+            color: var(--color-gold); font-weight: bold; font-size: 1.1rem;
+        }
+        .quote-box {
+            background: var(--color-black); color: var(--color-white);
+            padding: 2rem; border-radius: var(--radius-lg);
+            position: relative; overflow: hidden;
+        }
+        .quote-box::after {
+            content: '"'; position: absolute; top: -10px; right: 10px;
+            font-size: 8rem; color: rgba(212,175,55,0.1); font-family: var(--font-head);
+        }
+        .quote-box p { color: var(--color-white); font-style: italic; font-size: 1.1rem; margin: 0; }
+
+        /* 4. Story Section */
+        .story-section { background-color: var(--color-cream); }
+        .story-image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2rem; }
+        .story-img {
+            width: 100%; height: 200px; object-fit: cover;
+            border-radius: var(--radius-md); box-shadow: var(--shadow-soft);
+        }
+        .story-img:first-child { height: 250px; grid-column: span 2; }
+
+        /* 5. Syllabus */
+        .syllabus-section { background-color: var(--color-black); color: var(--color-white); }
+        .syllabus-section h2 { color: var(--color-white); }
+        .syllabus-section p { color: #aaa; }
+        .pillar-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+        .pillar-card {
+            background: var(--color-black-light);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .pillar-num {
+            position: absolute; top: 10px; right: 15px;
+            font-size: 3rem; font-weight: 800; font-family: var(--font-head);
+            color: rgba(212,175,55,0.1); line-height: 1;
+        }
+        .pillar-card h3 { color: var(--color-gold); margin-bottom: 0.5rem; }
+        .pillar-card p { margin: 0; color: #ccc; font-size: 0.9rem; }
+
+        /* 6. Benefits */
+        .benefit-section { background-color: var(--color-white); }
+        .benefit-list { display: flex; flex-direction: column; gap: 15px; }
+        .benefit-item { display: flex; align-items: flex-start; gap: 15px; background: var(--color-cream); padding: 1rem; border-radius: var(--radius-md); }
+        .b-icon {
+            width: 32px; height: 32px; background: var(--color-gold-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .b-icon svg { width: 16px; height: 16px; fill: var(--color-gold); }
+        .benefit-item p { margin: 0; font-weight: 500; color: var(--color-black); font-size: 0.95rem; }
+
+        /* 7. Gallery */
+        .gallery-section { background-color: var(--color-cream); overflow: hidden; }
+        .gallery-scroll {
+            display: flex; gap: 15px; overflow-x: auto; padding-bottom: 20px;
+            scroll-snap-type: x mandatory; margin-right: -1.5rem; padding-right: 1.5rem;
+        }
+        .gallery-scroll::-webkit-scrollbar { display: none; }
+        .gallery-item {
+            flex: 0 0 85%; scroll-snap-align: center; position: relative;
+            border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft);
+        }
+        .gallery-item img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+        .gallery-overlay {
+            position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+
+        /* 8. Pricing */
+        .pricing-section { background-color: var(--color-white); }
+        .price-card {
+            background: var(--color-black); color: var(--color-white);
+            padding: 2.5rem 1.5rem; border-radius: var(--radius-lg);
+            text-align: center; position: relative; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .price-card::before {
+            content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: var(--color-gold); border-radius: 50%; opacity: 0.2; filter: blur(30px);
+        }
+        .price-badge {
+            background: var(--color-gold); color: var(--color-black);
+            display: inline-block; padding: 5px 15px; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem;
+        }
+        .price-amount {
+            font-size: 2.5rem; font-family: var(--font-head); font-weight: 800;
+            color: var(--color-gold); line-height: 1; margin-bottom: 0.5rem;
+        }
+        .price-unit { color: #ccc; font-size: 1rem; font-weight: 400; }
+        .price-desc { color: #aaa; font-size: 0.9rem; margin-bottom: 2rem; padding: 0 1rem; }
+
+        /* 9. FAQ */
+        .faq-section { background-color: var(--color-cream); }
+        .faq-item {
+            background: var(--color-white); border-radius: var(--radius-md); margin-bottom: 10px;
+            box-shadow: var(--shadow-soft); overflow: hidden;
+        }
+        .faq-question {
+            padding: 1.2rem 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-family: var(--font-head); font-size: 0.95rem;
+        }
+        .faq-question::after {
+            content: '+'; color: var(--color-gold); font-size: 1.5rem; transition: transform 0.3s;
+        }
+        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; padding: 0 1.5rem;
+        }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 1.2rem; }
+        .faq-answer p { margin: 0; font-size: 0.9rem; }
+
+        /* 10. Footer & Final CTA */
+        .final-cta {
+            background: var(--color-gold-gradient); padding: 4rem 1.5rem; text-align: center; color: var(--color-black);
+        }
+        .final-cta h2 { color: var(--color-black); }
+        .final-cta p { color: rgba(0,0,0,0.7); font-weight: 500; }
+        .final-cta .btn { background: var(--color-black); color: var(--color-white); box-shadow: none; }
+        
+        footer {
+            background: var(--color-black); color: var(--color-white); padding: 3rem 1.5rem 2rem; text-align: center;
+        }
+        
+        .footer-logo-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .footer-logo-spotlight {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px; height: 120px;
+            background: radial-gradient(circle, rgba(255,255,255,0.9) 10%, rgba(212,175,55,0.5) 50%, transparent 70%);
+            filter: blur(15px);
+            z-index: 1;
+            border-radius: 50%;
+        }
+        .footer-logo {
+            width: 100px;
+            position: relative;
+            z-index: 2;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+        
+        .footer-info p { font-size: 0.85rem; color: #888; margin-bottom: 5px; }
+        .footer-social { margin-top: 1.5rem; display: flex; justify-content: center; gap: 15px; }
+        .footer-social a { color: var(--color-gold); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+        /* Sticky WA */
+        .sticky-wa {
+            position: fixed; bottom: 20px; right: 20px; z-index: 99;
+            background: #25D366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            text-decoration: none; transition: transform 0.3s;
+        }
+        .sticky-wa:hover { transform: scale(1.1); }
+        .sticky-wa svg { width: 35px; height: 35px; fill: white; }
+
+        @media (min-width: 481px) {
+            .sticky-wa {
+                /* Logic to keep it near the container on desktop */
+                right: calc(50% - 240px + 20px); 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Mobile Container -->
+    <div class="app-container">
+
+        <!-- 1. HERO SECTION -->
+        <section class="hero">
+            <div class="text-center">
+                <div class="header-logo-wrapper fade-up">
+                    <div class="header-logo-spotlight"></div>
+                    <img src="logo-ashabi.png" alt="Ashabi Project Of Champions" class="header-logo">
+                </div>
+            </div>
+            
+            <div class="badge fade-up">LOCAL BRAND | BERANI JADI LOCAL CHAMP</div>
+            
+            <h1 class="hero-title fade-up">
+                4 Pilar Membangun Bisnis <span>#4</span>
+            </h1>
+            <p class="hero-desc fade-up">
+                Bukan Sekedar Jualan, Ini Fondasi Masa Depan. Belajar langsung dari pengalaman nyata membangun bisnis dari nol hingga mengelola tim besar.
+            </p>
+
+            <a href="https://wa.me/6285819068901?text=Assalamualaikum%20Admin%20Ashabi%2C%20saya%20ingin%20daftar%20Workshop%204%20Pilar%20Membangun%20Bisnis%20%234%20Corporate%20Edition" class="btn btn-gold fade-up" style="position: relative; z-index: 10;">Daftar Sekarang</a>
+
+            <div class="hero-image-wrapper fade-up">
+                <div class="hero-glow"></div>
+                <img src="hadi-pratama.png" alt="Hadi Pratama" class="hero-image">
+            </div>
+        </section>
+
+        <!-- INFO CARD (Overlapping Hero) -->
+        <div class="event-info-card fade-up">
+            <div class="info-item">
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                </div>
+                <div class="info-text">
+                    <strong>Tanggal</strong>
+                    <span>24 Mei 2026</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                </div>
+                <div class="info-text">
+                    <strong>Waktu</strong>
+                    <span>Pukul 09.00 sd Selesai</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+                <div class="info-text">
+                    <strong>Lokasi</strong>
+                    <span>Ashabi Learning Center<br>Cikampek, Karawang</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ABOUT ASHABI -->
+        <section class="section-pad about-section">
+            <h2 class="text-center fade-up">Ashabi Project Of <span class="text-gold">Champions</span></h2>
+            <p class="text-center mb-4 fade-up">Ruang bertumbuh untuk pengusaha, keluarga, dan pribadi muslim yang ingin naik level dalam ilmu, mindset, bisnis, dan kehidupan.</p>
+            
+            <div class="feature-card fade-up">
+                <h3>Kelas Bisnis</h3>
+                <p>Membangun fondasi bisnis yang kuat dari strategi, marketing, finance, operasional, dan leadership.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <h3>Kajian Keluarga</h3>
+                <p>Menguatkan keluarga muslim melalui ilmu, komunikasi, dan nilai kehidupan.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <h3>Growth Community</h3>
+                <p>Tempat bertemu, belajar, dan bertumbuh bersama orang-orang yang ingin naik level.</p>
+            </div>
+        </section>
+
+        <!-- 3. SPEAKER PROFILE -->
+        <section class="section-pad speaker-section">
+            <h2 class="fade-up">Belajar Langsung dari <span class="text-gold">Praktisi</span></h2>
+            
+            <div class="speaker-header fade-up mt-4">
+                <div class="speaker-img-wrapper">
+                    <div class="speaker-spotlight"></div>
+                    <img src="hadi-pratama.png" alt="Hadi Pratama" class="speaker-img-small">
+                </div>
+                <div>
+                    <h3 style="margin-bottom:0;">Hadi Pratama</h3>
+                    <p style="margin:0; font-size:0.85rem;">Founder & CEO Es Mamang Group</p>
+                </div>
+            </div>
+            
+            <p class="fade-up">Berawal dari usaha sederhana bersama istri sejak 2020, ia membangun Es Mamang dari nol hingga berkembang menjadi brand minuman lokal yang dikenal di Cikampek dan sekitarnya.</p>
+            
+            <ul class="achievement-list fade-up">
+                <li>Puluhan cabang aktif</li>
+                <li>100+ karyawan</li>
+                <li>Praktisi bisnis F&B</li>
+                <li>Membangun sistem operasional & leadership tim</li>
+            </ul>
+
+            <div class="quote-box fade-up">
+                <p>Bisnis yang bertumbuh tidak cukup hanya dengan semangat. Bisnis butuh fondasi yang kuat.</p>
+            </div>
+        </section>
+
+        <!-- 4. STORY / INSPIRATION -->
+        <section class="section-pad story-section">
+            <h2 class="fade-up">Dari Penjual Es, Menjadi Pemilik Brand Minuman <span class="text-gold">No. 1</span> di Cikampek</h2>
+            <p class="fade-up">Dulu, ia hanya dianggap penjual es biasa. Berdiri di pinggir jalan, panas-panasan setiap hari. Tapi yang orang lain tidak lihat: ia sedang membangun mimpi besar.</p>
+            <p class="fade-up">Hari ini, Es Mamang tumbuh menjadi brand minuman No. 1 di Cikampek, dengan puluhan cabang dan lebih dari 100 karyawan.</p>
+            
+            <div class="story-image-grid fade-up">
+                <img src="foto-outlet-es-mamang.jpg" alt="Outlet Es Mamang" class="story-img">
+                <img src="foto-produk-es-mamang.jpg" alt="Produk Es Mamang" class="story-img" style="height: 150px;">
+                <img src="foto-kegiatan-1.jpg" alt="Kegiatan" class="story-img" style="height: 150px;">
+            </div>
+        </section>
+
+        <!-- 5. SYLLABUS / MATERI -->
+        <section class="section-pad syllabus-section">
+            <h2 class="text-center fade-up">Apa yang Akan <span class="text-gold">Dipelajari?</span></h2>
+            <p class="text-center fade-up">4 Pilar utama untuk membangun fondasi bisnis yang kokoh dan siap scale-up.</p>
+            
+            <div class="pillar-grid">
+                <div class="pillar-card fade-up">
+                    <div class="pillar-num">01</div>
+                    <h3>Business Dev.</h3>
+                    <p>Cara melihat peluang, membangun arah bisnis, dan menyusun strategi pertumbuhan.</p>
+                </div>
+                <div class="pillar-card fade-up">
+                    <div class="pillar-num">02</div>
+                    <h3>Finance</h3>
+                    <p>Memahami keuangan bisnis agar usaha tidak hanya ramai, tapi juga sehat secara angka.</p>
+                </div>
+                <div class="pillar-card fade-up">
+                    <div class="pillar-num">03</div>
+                    <h3>Marketing</h3>
+                    <p>Membangun brand yang dikenal, dipercaya, dan punya daya tarik di pasar.</p>
+                </div>
+                <div class="pillar-card fade-up">
+                    <div class="pillar-num">04</div>
+                    <h3>Operational</h3>
+                    <p>Membangun sistem kerja, tim, dan alur operasional agar bisnis bisa berjalan lebih rapi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BENEFITS -->
+        <section class="section-pad benefit-section">
+            <h2 class="fade-up">Benefit Mengikuti <span class="text-gold">Kelas Ini</span></h2>
+            <p class="mb-4 fade-up">Investasi leher ke atas untuk masa depan bisnis Anda.</p>
+            
+            <div class="benefit-list">
+                <div class="benefit-item fade-up">
+                    <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p>Materi bisnis terlengkap dan ter-update</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p>Studi kasus pengalaman nyata di lapangan</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p>Teman baru dan relasi bisnis luas</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p>Join ke komunitas bisnis</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p>Belajar dari praktisi, bukan hanya teori</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="b-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p>Memahami fondasi bisnis agar lebih siap naik level</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DOCUMENTATION -->
+        <section class="section-pad gallery-section">
+            <h2 class="fade-up">Momen Bertumbuh <span class="text-gold">Bersama</span> Ashabi</h2>
+            <p class="mb-4 fade-up">Dokumentasi kegiatan, kelas, workshop, dan perjalanan Ashabi Project Of Champions.</p>
+            
+            <div class="gallery-scroll fade-up">
+                <div class="gallery-item">
+                    <img src="{7A95C166-5D1B-41B4-AA71-390725DBF535}.jpg" alt="Foto Keluarga">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="foto-kegiatan.png" alt="Kelas Ashabi">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="foto-kegiatan.png" alt="Komunitas">
+                    <div class="gallery-overlay"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. PRICING -->
+        <section class="section-pad pricing-section" id="daftar">
+            <h2 class="text-center fade-up mb-4">Investasi <span class="text-gold">Terbaik</span></h2>
+            
+            <div class="price-card fade-up">
+                <div class="price-badge">Corporate Edition</div>
+                <div style="font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; margin-bottom: 5px;">Special Price</div>
+                <div class="price-amount">Rp240.000 <span class="price-unit">/ Tim</span></div>
+                <div style="color: var(--color-gold); font-weight: bold; margin-bottom: 15px;">1 Tim berisi 4 orang</div>
+                
+                <p class="price-desc">Cocok untuk owner bisnis, tim marketing, tim operasional, dan UMKM yang ingin belajar membangun fondasi bisnis bersama.</p>
+                
+                <a href="https://wa.me/6285819068901?text=Assalamualaikum%20Admin%20Ashabi%2C%20saya%20ingin%20daftar%20Workshop%204%20Pilar%20Membangun%20Bisnis%20%234%20Corporate%20Edition" class="btn btn-gold">Daftar Sekarang via WhatsApp</a>
+            </div>
+        </section>
+
+        <!-- 9. FAQ -->
+        <section class="section-pad faq-section">
+            <h2 class="text-center fade-up mb-4">Pertanyaan yang <span class="text-gold">Sering Ditanyakan</span></h2>
+            
+            <div class="faq-container fade-up">
+                <div class="faq-item">
+                    <div class="faq-question">Apakah kelas ini cocok untuk pemula?</div>
+                    <div class="faq-answer">
+                        <p>Ya, kelas ini cocok untuk pengusaha pemula, UMKM, owner brand lokal, dan tim bisnis yang ingin membangun fondasi usaha lebih kuat.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Apakah harus punya bisnis dulu?</div>
+                    <div class="faq-answer">
+                        <p>Lebih baik sudah punya usaha, tapi yang sedang merintis juga bisa ikut agar memiliki arah sejak awal.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Apakah bisa daftar satu tim?</div>
+                    <div class="faq-answer">
+                        <p>Bisa. Paket Corporate Edition khusus dibuat agar Anda bisa membawa tim. 1 tiket berlaku untuk 1 tim berisi maksimal 4 orang.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Apakah setelah kelas bisa bergabung komunitas?</div>
+                    <div class="faq-answer">
+                        <p>Ya, seluruh peserta secara otomatis dapat bergabung ke dalam ekosistem komunitas bisnis Ashabi.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Lokasinya di mana?</div>
+                    <div class="faq-answer">
+                        <p>Di Ashabi Learning Center, Jl. Pawarengan, Dawuan Timur, Cikampek, Karawang, Jawa Barat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. FINAL CTA -->
+        <section class="final-cta">
+            <h2 class="fade-up">Jangan Hanya Jualan.<br>Bangun Fondasinya.</h2>
+            <p class="mb-4 fade-up">Bisnis yang kuat dibangun dari visi, manusia, sistem, dan strategi. Saatnya belajar langsung dari pengalaman nyata.</p>
+            <a href="https://wa.me/6285819068901?text=Assalamualaikum%20Admin%20Ashabi%2C%20saya%20ingin%20daftar%20Workshop%204%20Pilar%20Membangun%20Bisnis%20%234%20Corporate%20Edition" class="btn fade-up">Amankan Seat Sekarang</a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-logo-wrapper">
+                <div class="footer-logo-spotlight"></div>
+                <img src="logo-ashabi.png" alt="Ashabi Logo" class="footer-logo">
+            </div>
+            
+            <div class="footer-info">
+                <p><strong>Ashabi Project Of Champions</strong></p>
+                <p>Ashabi Learning Center, Cikampek, Karawang, Jawa Barat</p>
+                <p>WhatsApp: 0858-1906-8901</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://instagram.com/ashabi.idn" target="_blank">Instagram @ashabi.idn</a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.75rem; color: #555;">&copy; 2026 Ashabi Project Of Champions. All rights reserved.</p>
+        </footer>
+
+        <!-- STICKY WHATSAPP -->
+        <a href="https://wa.me/6285819068901?text=Assalamualaikum%20Admin%20Ashabi%2C%20saya%20ingin%20daftar%20Workshop%204%20Pilar%20Membangun%20Bisnis%20%234%20Corporate%20Edition" class="sticky-wa" target="_blank" aria-label="Chat WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+
+    </div>
+
+    <!-- Logic for FAQ and Scroll Animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // 1. FAQ Accordion Logic
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close other open items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+
+            // 2. Scroll Animation (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Optional: stop observing once animated
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
